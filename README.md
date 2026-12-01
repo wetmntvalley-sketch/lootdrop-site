@@ -30,7 +30,7 @@ A coarse visit and click count is described in `MEASUREMENT.md`. The website sta
 | `wrangler.worker.jsonc` | Worker name, Analytics Engine binding, and deploy config. |
 | `assets/measure.js` | Browser counter. Sends an event name and a short source label. |
 | `MEASUREMENT.md` | What to create in Cloudflare, and how to read totals. |
-| `blog/` | Blog index and seven posts for parents. |
+| `blog/` | Blog index and eight posts for parents. |
 | `jr/index.html`, `jr/level-1/index.html` | Redirect stubs to `/` and `/level-1/`. |
 | `archive/` | Earlier Loot Drop pages (The Drop, Armory, Respawn, old homepage). `noindex`, and blocked in `robots.txt`. |
 | `terms/`, `privacy/`, `refunds/` | Current policies. |
