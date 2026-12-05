@@ -353,16 +353,30 @@ body.jr.blog .nav ul a[href="/blog/"]{color:var(--jr)}
 .shot{margin:16px 0 8px}
 .shot a{display:block;text-decoration:none;color:inherit}
 .shot img{display:block;width:auto;max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#111118}
+/* Nearly black screenshots stay small on screen so a light page is not a dark block. */
+.shot--dark img{width:auto;max-width:min(420px,100%)}
 .shot figcaption{color:var(--muted);font-size:.92rem;margin:8px 0 16px}
 @media (max-width:720px){
   .shot-wide{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
   .shot-wide img{width:680px;max-width:none}
+  .shot-wide.shot--dark{overflow:visible}
+  .shot-wide.shot--dark img{width:auto;max-width:min(420px,100%)}
 }
 @media print{
-  body.jr .shot,body.jr .shot-wide{overflow:visible!important}
-  body.jr .shot img,body.jr .shot-wide img{width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;border-color:#d6d3d1!important}
+  body.jr .shot,body.jr .shot-wide,body.jr .shot a{overflow:visible!important;background:#fff!important}
+  body.jr .shot img,body.jr .shot-wide img{
+    width:auto!important;
+    max-width:100%!important;
+    min-width:0!important;
+    height:auto!important;
+    background:#fff!important;
+    border-radius:0!important;
+    border-color:#fff!important;
+  }
+  /* About 3 inches. Do not stretch dark shots to the page width. */
+  body.jr .shot--dark img{width:auto!important;max-width:3in!important}
   body.jr .shot figcaption{color:#44403c!important}
-  body.jr figure.shot{break-inside:avoid}
+  body.jr figure.shot{break-inside:avoid;background:#fff!important}
 }
 .cartridge{max-width:512px;margin:0 auto 8px}
 .cartridge img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#000}

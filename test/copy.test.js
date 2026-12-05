@@ -388,3 +388,72 @@ test("facebook and level 1 share cards are set, and public text does not name Lo
   }
   assert.equal(share.startsWith("https://levelupmakers.com/"), true);
 });
+
+function webpSize(buf) {
+  assert.equal(buf.subarray(0, 4).toString(), "RIFF");
+  assert.equal(buf.subarray(8, 12).toString(), "WEBP");
+  const chunk = buf.subarray(12, 16).toString();
+  if (chunk === "VP8X") {
+    return [1 + buf.readUIntLE(24, 3), 1 + buf.readUIntLE(27, 3)];
+  }
+  if (chunk === "VP8 ") {
+    const start = buf.indexOf(Buffer.from([0x9d, 0x01, 0x2a]));
+    assert.ok(start >= 0);
+    return [buf.readUInt16LE(start + 3) & 0x3fff, buf.readUInt16LE(start + 5) & 0x3fff];
+  }
+  if (chunk === "VP8L") {
+    const bits = buf.readUInt32LE(21);
+    return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+  }
+  assert.fail(`unexpected webp chunk ${chunk}`);
+}
+
+test("grok build lesson figures print on white paper without stretching dark shots", () => {
+  const css = read("assets/style.css");
+  assert.match(css, /\.shot--dark img\{width:auto;max-width:min\(420px,100%\)\}/);
+  assert.match(css, /body\.jr \.shot--dark img\{width:auto!important;max-width:3in!important\}/);
+  assert.match(css, /body\.jr \.shot,body\.jr \.shot-wide,body\.jr \.shot a\{overflow:visible!important;background:#fff!important\}/);
+  const shotPrint = css.match(/@media print\{[\s\S]*?body\.jr \.shot img,body\.jr \.shot-wide img\{[^}]*\}/);
+  assert.ok(shotPrint, "print rule for lesson figures");
+  assert.match(shotPrint[0], /width:auto!important/);
+  assert.match(shotPrint[0], /background:#fff!important/);
+  assert.match(shotPrint[0], /border-radius:0!important/);
+  assert.match(shotPrint[0], /border-color:#fff!important/);
+  assert.match(shotPrint[0], /max-width:100%!important/);
+  assert.equal(/(^|[^-\w])width:100%!important/.test(shotPrint[0]), false);
+  assert.equal(/(^|[^-\w])width:100%!important/.test(css), false);
+  assert.equal(css.includes("filter:invert") || css.includes("filter: invert"), false);
+
+  const setup = read("grok-build/setup/index.html");
+  const dark = [
+    "01-download-page-banner-annotated.webp",
+    "03-signup-form-empty-annotated.webp",
+    "04-signup-form-filled-annotated.webp",
+    "05-cloudflare-verify-human-annotated.webp",
+    "06-password-step-annotated.webp",
+  ];
+  assert.equal(setup.match(/shot--dark/g).length, dark.length);
+  for (const name of dark) {
+    const escaped = name.replaceAll(".", "\\.");
+    assert.match(
+      setup,
+      new RegExp(`<figure class="shot(?: shot-wide)? shot--dark">\\s*<a href="[^"]*${escaped}"`),
+      name,
+    );
+  }
+  assert.equal(read("grok-build/lesson-1/index.html").includes("shot--dark"), false);
+  assert.equal(read("grok-build/lesson-2/index.html").includes("shot--dark"), false);
+
+  const crops = [
+    ["grok-build/setup/index.html", "grok-build/images/lesson00/07-web-before-you-start-building-default-ON-annotated.webp", 672, 472, "The Before you Start Building screen, with the “Help improve Cursor for everyone” toggle still on, which is the default."],
+    ["grok-build/setup/index.html", "grok-build/images/lesson00/08-web-before-you-start-building-toggled-OFF-annotated.webp", 672, 472, "The same screen after the grown-up turns the toggle off, with Continue marked."],
+    ["grok-build/setup/index.html", "grok-build/images/lesson00/09-web-all-set-annotated.webp", 616, 701, "The You’re all set screen, with Return to Cursor marked."],
+    ["grok-build/lesson-2/index.html", "grok-build/images/lesson02-print/10-game-running-annotated.webp", 1680, 1069, "Picnic Catch running in a web browser, with the score, tries, and the hint text overlapping the blanket marked."],
+    ["grok-build/lesson-2/index.html", "grok-build/images/lesson02-print/10-game-over-annotated.webp", 1680, 1069, "The Game Over card, with “You caught 1 apple.” and the red Play again button marked."],
+  ];
+  for (const [page, src, width, height, alt] of crops) {
+    const html = read(page);
+    assert.match(html, new RegExp(`src="/${src}" width="${width}" height="${height}" alt="${alt.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`), src);
+    assert.deepEqual(webpSize(readFileSync(src)), [width, height], src);
+  }
+});
