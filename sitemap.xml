@@ -79,6 +79,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://levelupmakers.com/grok-build/lesson-2/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://levelupmakers.com/star-catcher/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
