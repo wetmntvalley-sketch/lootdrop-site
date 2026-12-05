@@ -408,6 +408,44 @@ function webpSize(buf) {
   assert.fail(`unexpected webp chunk ${chunk}`);
 }
 
+test("site footer lists current prices for both books", () => {
+  const pages = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = dir === "." ? entry.name : `${dir}/${entry.name}`;
+      if (entry.isDirectory()) {
+        if (entry.name === "archive" || entry.name.startsWith(".")) continue;
+        walk(path);
+      } else if (entry.name.endsWith(".html")) {
+        pages.push(path);
+      }
+    }
+  };
+  walk(".");
+  let footers = 0;
+  for (const path of pages) {
+    const html = read(path);
+    if (!html.includes("<footer>")) continue;
+    const footer = html.split("<footer>")[1];
+    footers += 1;
+    assert.match(footer, /<em>Level Up: Make Your First Game with AI<\/em>/, path);
+    assert.match(footer, /href="https:\/\/www\.amazon\.com\/dp\/B0HQDMJ24G" rel="noopener">paperback is \$34\.99 on Amazon<\/a>/, path);
+    assert.match(footer, /href="https:\/\/payhip\.com\/b\/6KDfn" rel="noopener">PDF is \$15 for immediate download<\/a>/, path);
+    assert.match(footer, /<a href="\/real-code-quest\/"><em>Level Up 2: Real Code Quest<\/em><\/a>/, path);
+    assert.match(footer, /href="https:\/\/www\.amazon\.com\/dp\/B0HT7JZTCH" rel="noopener">paperback is \$35\.99 on Amazon<\/a>/, path);
+    assert.match(footer, /href="https:\/\/payhip\.com\/b\/yoQFe" rel="noopener">PDF is \$19 for immediate download<\/a>/, path);
+    assert.match(footer, /Contact: <a href="\/contact\/">hello@levelupmakers\.com<\/a>/, path);
+  }
+  assert.ok(footers >= 20);
+  const books = read("books/index.html");
+  assert.match(books, /noindex, nofollow/);
+  assert.match(books, /rel="canonical" href="https:\/\/levelupmakers\.com\/book\/"/);
+  assert.match(books, /http-equiv="refresh" content="0; url=\/book\/"/);
+  assert.match(books, /location\.replace\("\/book\/"\)/);
+  assert.match(books, /<a href="\/book\/">Continue<\/a>/);
+  assert.equal(read("sitemap.xml").includes("/books/"), false);
+});
+
 test("grok build lesson figures print on white paper without stretching dark shots", () => {
   const css = read("assets/style.css");
   assert.match(css, /\.shot--dark img\{width:auto;max-width:min\(420px,100%\)\}/);
