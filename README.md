@@ -15,8 +15,8 @@ A coarse visit and click count is described in `MEASUREMENT.md`. The website sta
 | Path | Purpose |
 |---|---|
 | `index.html` | Homepage for parents: learning path, free downloads, safety, and prices. |
-| `book/index.html` | Books page: the current manual (Amazon paperback and Payhip PDF), plus Real Code Quest and Pocket Games marked coming soon. |
-| `real-code-quest/index.html` | Coming soon page for Level Up 2: Real Code Quest. Planned PDF $19, planned paperback $34.99. Not for sale yet. |
+| `book/index.html` | Books page: Level Up 1 and Level Up 2: Real Code Quest are available now (Amazon paperback and Payhip PDF). Pocket Games is marked coming soon. |
+| `real-code-quest/index.html` | Level Up 2: Real Code Quest, available now. Paperback $35.99 on Amazon. Complete PDF $19 on Payhip. Free Level 1 sample stays. |
 | `pocket-games/index.html` | Coming soon page for Level Up Makers: Pocket Games. Price coming soon. |
 | `review/index.html` | Email gate for adult reviewers. The PDF delivery hook is not connected yet. |
 | `printables/index.html` | Live page listing the printables in the $29 Parent + Student bundle. The worksheet files are in the bundle download, not on this page. |
@@ -42,7 +42,7 @@ A coarse visit and click count is described in `MEASUREMENT.md`. The website sta
 | `404.html` | Not-found page. |
 | `CNAME` | GitHub Pages hostname. |
 
-The paperback is $34.99 on Amazon: https://www.amazon.com/dp/B0HQDMJ24G. The complete PDF is $15 and available now for immediate download on Payhip: https://payhip.com/b/6KDfn. The Parent + Student bundle is $29 and available now for immediate download on Payhip: https://payhip.com/b/NsL1H.
+The paperback of Level Up: Make Your First Game with AI is $34.99 on Amazon: https://www.amazon.com/dp/B0HQDMJ24G. The complete PDF is $15 and available now for immediate download on Payhip: https://payhip.com/b/6KDfn. The Parent + Student bundle is $29 and available now for immediate download on Payhip: https://payhip.com/b/NsL1H. Level Up 2: Real Code Quest is available now. The paperback is $35.99 on Amazon: https://www.amazon.com/dp/B0HT7JZTCH. The complete PDF is $19 on Payhip: https://payhip.com/b/yoQFe.
 
 ## Local preview
 
