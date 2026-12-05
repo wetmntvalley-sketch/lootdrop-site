@@ -275,6 +275,11 @@
     body.jr h2{font-size:15pt;color:#115e59!important;break-after:avoid}
     body.jr h3{font-size:12.5pt;color:#1c1917!important;break-after:avoid}
     body.jr p,body.jr li,body.jr .prose p,body.jr .prose li,body.jr strong,body.jr b,body.jr .prose strong,body.jr .note strong,body.jr code{color:#1c1917!important}
+    body.jr code{
+      background:#fff!important;
+      color:#1c1917!important;
+      border:1px solid #d6d3d1!important;
+    }
     body.jr .page-hero .tagline,body.jr .page-hero .sub,body.jr .page-hero .fine,body.jr .page-hero h1{margin-left:0!important;margin-right:0!important;max-width:none!important;text-align:left!important}
     body.jr a{color:#9a6700!important;text-decoration:underline}
     body.jr a[href^="http"]::after{content:" (" attr(href) ")";font-weight:400;font-size:.85em;color:#444!important}
@@ -353,16 +358,47 @@ body.jr.blog .nav ul a[href="/blog/"]{color:var(--jr)}
 .shot{margin:16px 0 8px}
 .shot a{display:block;text-decoration:none;color:inherit}
 .shot img{display:block;width:auto;max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#111118}
+/* Nearly black screenshots stay small on screen so a light page is not a dark block. */
+.shot--dark img{width:auto;max-width:min(420px,100%)}
 .shot figcaption{color:var(--muted);font-size:.92rem;margin:8px 0 16px}
 @media (max-width:720px){
   .shot-wide{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
   .shot-wide img{width:680px;max-width:none}
+  .shot-wide.shot--dark{overflow:visible}
+  .shot-wide.shot--dark img{width:auto;max-width:min(420px,100%)}
 }
 @media print{
-  body.jr .shot,body.jr .shot-wide{overflow:visible!important}
-  body.jr .shot img,body.jr .shot-wide img{width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;border-color:#d6d3d1!important}
+  body.jr .shot,body.jr .shot-wide,body.jr .shot a{overflow:visible!important;background:#fff!important}
+  body.jr .shot img,body.jr .shot-wide img{
+    width:auto!important;
+    max-width:100%!important;
+    min-width:0!important;
+    height:auto!important;
+    background:#fff!important;
+    border-radius:0!important;
+    border-color:#fff!important;
+  }
+  /* Invert only while printing. The border sits on the link so the filter does not turn it dark. */
+  body.jr .shot--dark a{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    border:1px solid #d6d3d1!important;
+    background:#fff!important;
+    line-height:0;
+  }
+  body.jr .shot-wide.shot--dark a{width:6.5in!important}
+  body.jr .shot--dark img{
+    width:100%!important;
+    max-width:100%!important;
+    height:auto!important;
+    background:transparent!important;
+    border:0!important;
+    border-radius:0!important;
+    filter:invert(1) hue-rotate(180deg)!important;
+  }
   body.jr .shot figcaption{color:#44403c!important}
-  body.jr figure.shot{break-inside:avoid}
+  body.jr figure.shot{break-inside:avoid;background:#fff!important}
 }
 .cartridge{max-width:512px;margin:0 auto 8px}
 .cartridge img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#000}
