@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picnic Catch design doc | Level Up Makers</title>
+<meta name="description" content="Blank Picnic Catch design-doc sheet for Lesson 1 of the free Grok Build game course. Print it and fill it in by hand. No email and no sign-up.">
+<meta name="theme-color" content="#0b0b12">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://levelupmakers.com/grok-build/lesson-1/design-doc/">
+<meta property="og:title" content="Picnic Catch design doc | Level Up Makers">
+<meta property="og:description" content="Blank Picnic Catch design-doc sheet for Lesson 1 of the free Grok Build game course. Print it and fill it in by hand. No email and no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://levelupmakers.com/grok-build/lesson-1/design-doc/">
+<meta property="og:site_name" content="Level Up Makers">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://levelupmakers.com/grok-build/share.png">
+<meta property="og:image:alt" content="Level Up Makers. Grok Build game course. Lessons 0 and 1 are free. A grown-up owns the account.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://levelupmakers.com/grok-build/share.png">
+<meta name="twitter:image:alt" content="Level Up Makers. Grok Build game course. Lessons 0 and 1 are free. A grown-up owns the account.">
+<meta name="twitter:site" content="@levelupmakers">
+<meta name="twitter:title" content="Picnic Catch design doc | Level Up Makers">
+<meta name="twitter:description" content="Blank Picnic Catch design-doc sheet for Lesson 1 of the free Grok Build game course. Print it and fill it in by hand.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .sheet-paper{
+    max-width:760px;margin:0 auto;background:#fff;color:#1c1917;
+    border-radius:12px;padding:28px 32px 22px;
+    box-shadow:0 16px 50px -24px rgba(0,0,0,.7);
+  }
+  .sheet-paper p{color:#1c1917}
+  .ws-title{margin:0 0 4px;font-size:1.55rem;letter-spacing:.02em;color:#0f766e;font-weight:800}
+  .ws-sub{margin:0 0 12px;color:#57534e;font-size:.92rem}
+  .ws-label{margin:8px 0 2px;font-weight:700;font-size:.95rem}
+  .ws-hint{font-weight:400;color:#57534e;font-style:italic}
+  .ws-line{border-bottom:1.5px solid #a8a29e;min-height:26px;margin:0 0 4px}
+  .ws-line.tall{min-height:40px}
+  .ws-two,.ws-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;margin-top:4px}
+  .ws-sec{margin:8px 0 2px;font-weight:800;color:#0f766e;letter-spacing:.04em}
+  .ws-check{margin:3px 0;font-size:.95rem}
+  .ws-foot{margin:14px 0 0;padding-top:8px;border-top:3px solid #0f766e;color:#57534e;font-size:.85rem}
+  @media (max-width:640px){
+    .sheet-paper{padding:18px 16px 14px}
+    .ws-two,.ws-cols{grid-template-columns:1fr;gap:0}
+  }
+  @media print{
+    .sheet-paper{box-shadow:none;border-radius:0;max-width:none;padding:0}
+    .ws-line{min-height:22px}
+    .ws-line.tall{min-height:32px}
+    .ws-two,.ws-cols{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body class="jr">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Level Up Makers home"><img src="/assets/puppy.svg" width="32" height="32" alt="Level Up Makers puppy logo">Level Up Makers</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/#path">Learning path</a></li>
+        <li><a href="/level-1/">Level 1</a></li>
+        <li><a href="/book/">Books</a></li>
+        <li><a href="/real-code-quest/">Real Code Quest</a></li>
+        <li><a href="/pocket-games/">Pocket Games</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
+        <li><a href="/blog/">Blog</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero no-print">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/grok-build/">Grok Build</a> / <a href="/grok-build/lesson-1/">Lesson 1</a> / <span aria-current="page">Design doc</span></nav>
+      <span class="eyebrow">Grok Build · Lesson 1 · Printable</span>
+      <h1><span class="grad">Picnic Catch design doc</span></h1>
+      <p class="tagline">A blank sheet for Lesson 1. Fill it in by hand.</p>
+      <p class="sub">Free to print. No email and no sign-up. Leave real full names, a school name, and a real place off this sheet if it might later be typed into the app.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" type="button" onclick="window.print()">Print this sheet</button>
+        <a class="btn btn-ghost" href="/grok-build/lesson-1/">Back to Lesson 1</a>
+      </div>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
+      <article class="sheet-paper worksheet-blank">
+        <p class="ws-title">PICNIC CATCH — DESIGN DOC</p>
+        <p class="ws-sub">Print this page and fill it in by hand. Do not write a real full name, a school name, or a real place if this sheet might later be typed into the app.</p>
+
+        <p class="ws-label">Game name: <span class="ws-hint">(A made-up name is great.)</span></p>
+        <div class="ws-line"></div>
+
+        <p class="ws-label">What type of game is it?</p>
+        <div class="ws-line"></div>
+
+        <p class="ws-label">How is it different from games I already play?</p>
+        <div class="ws-line tall"></div>
+
+        <div class="ws-two">
+          <div>
+            <p class="ws-label">Setting (where it happens):</p>
+            <div class="ws-line tall"></div>
+          </div>
+          <div>
+            <p class="ws-label">Who is the player? <span class="ws-hint">(A made-up character, not a famous one, and not a real person.)</span></p>
+            <div class="ws-line tall"></div>
+          </div>
+        </div>
+
+        <p class="ws-label">What does the player do? (one or two actions)</p>
+        <div class="ws-line"></div>
+
+        <div class="ws-two">
+          <div>
+            <p class="ws-label">Good items to catch:</p>
+            <div class="ws-line"></div>
+          </div>
+          <div>
+            <p class="ws-label">Items to dodge:</p>
+            <div class="ws-line"></div>
+          </div>
+        </div>
+
+        <div class="ws-two">
+          <div>
+            <p class="ws-label">How do you win?</p>
+            <div class="ws-line tall"></div>
+          </div>
+          <div>
+            <p class="ws-label">How do you lose?</p>
+            <div class="ws-line tall"></div>
+          </div>
+        </div>
+
+        <p class="ws-label">How does the player move? <span class="ws-hint">(For example: left and right at the bottom of the screen, using the arrow keys.)</span></p>
+        <div class="ws-line"></div>
+
+        <p class="ws-label">What appears on the screen? <span class="ws-hint">(Score, tries, a short message when the game ends.)</span></p>
+        <div class="ws-line"></div>
+
+        <div class="ws-cols">
+          <div>
+            <p class="ws-sec">FIRST VERSION</p>
+            <p class="ws-sub">The smallest game that is still fun:</p>
+            <p class="ws-check">☐ &nbsp; A player that can move</p>
+            <p class="ws-check">☐ &nbsp; At least one good item that falls</p>
+            <p class="ws-check">☐ &nbsp; A score that goes up when you catch it</p>
+            <p class="ws-check">☐ &nbsp; A way to lose a try if a good item hits the ground</p>
+            <p class="ws-check">☐ &nbsp; A clear game-over or try-again moment</p>
+          </div>
+          <div>
+            <p class="ws-sec">LATER</p>
+            <p class="ws-sub">Ideas we will not build tomorrow:</p>
+            <div class="ws-line"></div>
+            <div class="ws-line"></div>
+            <div class="ws-line"></div>
+          </div>
+        </div>
+
+        <p class="ws-label">I can explain this game in two sentences:</p>
+        <p class="ws-label" style="font-weight:400">1.</p>
+        <div class="ws-line"></div>
+        <p class="ws-label" style="font-weight:400">2.</p>
+        <div class="ws-line"></div>
+
+        <p class="ws-foot">Level Up Makers · Lesson 1 · Blank design-doc sheet. Keep this paper for Lessons 2, 3, and 6.</p>
+      </article>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/"><img src="/assets/puppy.svg" width="26" height="26" alt="Level Up Makers puppy logo" style="width:26px;height:26px">Level Up Makers</a>
+      <p>Level 1 is free to read and print. The <a href="https://www.amazon.com/dp/B0HQDMJ24G" rel="noopener">paperback is $34.99 on Amazon</a>. The <a href="https://payhip.com/b/6KDfn" rel="noopener">PDF is $15 for immediate download</a>. Contact: <a href="/contact/">hello@levelupmakers.com</a></p>
+      <p>© <span id="yr">2026</span> Level Up Makers. All rights reserved.</p>
+    </div>
+    <nav aria-label="Site" class="site-links">
+      <ul>
+        <li><a href="/grok-build/">Grok Build</a></li>
+        <li><a href="/level-1/">Level 1</a></li>
+        <li><a href="/book/">Books</a></li>
+        <li><a href="/real-code-quest/">Real Code Quest</a></li>
+        <li><a href="/pocket-games/">Pocket Games</a></li>
+        <li><a href="/printables/">Printables</a></li>
+        <li><a href="/star-catcher/">Star Catcher</a></li>
+        <li><a href="/#path">Learning path</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/refunds/">Refund policy</a></li>
+        <li><a href="/review/">Review copy</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/funding/">ESA or charter funds</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Social">
+      <ul>
+        <li><a href="https://x.com/levelupmakers" rel="noopener">X @levelupmakers</a></li>
+        <li><a href="https://www.facebook.com/levelupmakers/" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.youtube.com/@levelupmakers" rel="noopener">YouTube</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -348,6 +348,22 @@ body.jr.blog .nav ul a[href="/blog/"]{color:var(--jr)}
 .post-cover img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#241447}
 .prose .refs{overflow-wrap:anywhere}
 .prose .refs li{margin:12px 0}
+.lesson-jump{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.prose blockquote{margin:16px 0;padding:2px 0 2px 16px;border-left:3px solid var(--jr)}
+.shot{margin:16px 0 8px}
+.shot a{display:block;text-decoration:none;color:inherit}
+.shot img{display:block;width:auto;max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#111118}
+.shot figcaption{color:var(--muted);font-size:.92rem;margin:8px 0 16px}
+@media (max-width:720px){
+  .shot-wide{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  .shot-wide img{width:680px;max-width:none}
+}
+@media print{
+  body.jr .shot,body.jr .shot-wide{overflow:visible!important}
+  body.jr .shot img,body.jr .shot-wide img{width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;border-color:#d6d3d1!important}
+  body.jr .shot figcaption{color:#44403c!important}
+  body.jr figure.shot{break-inside:avoid}
+}
 .cartridge{max-width:512px;margin:0 auto 8px}
 .cartridge img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#000}
 .cartridge figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}

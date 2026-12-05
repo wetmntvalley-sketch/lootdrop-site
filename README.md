@@ -21,6 +21,7 @@ A coarse visit and click count is described in `MEASUREMENT.md`. The website sta
 | `review/index.html` | Email gate for adult reviewers. The PDF delivery hook is not connected yet. |
 | `printables/index.html` | Live page listing the printables in the $29 Parent + Student bundle. The worksheet files are in the bundle download, not on this page. |
 | `level-1/index.html` | Free Level 1 chapter, ready to print. |
+| `grok-build/` | Free Grok Build game course for families. Lesson 0 (setup) and Lesson 1 (write the plan), plus a blank Lesson 1 design doc. |
 | `level-1/level-1-spark.pdf` | Printable PDF of that same chapter. Not the 178-page manual. |
 | `star-catcher/index.html` | Free Star Catcher practice page, with steps to import the cartridge into MakeCode Arcade. |
 | `downloads/star-catcher-practice.png` | MakeCode Arcade PNG cartridge for that practice game. |
