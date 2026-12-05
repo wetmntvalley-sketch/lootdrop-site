@@ -354,13 +354,15 @@ test("coming soon notify links and the counter script are on the public pages", 
     const html = readFileSync(path, "utf8");
     assert.match(html, /src="\/assets\/measure\.js"/, path);
   }
-  for (const path of ["real-code-quest/index.html", "pocket-games/index.html"]) {
-    const html = readFileSync(path, "utf8");
-    assert.match(html, /data-measure-event="notify_click"/, path);
-    assert.match(html, /data-measure-event="level1_pdf_click"/, path);
-  }
+  const pocketNotify = readFileSync("pocket-games/index.html", "utf8");
+  assert.match(pocketNotify, /data-measure-event="notify_click"/);
+  assert.match(pocketNotify, /data-measure-event="level1_pdf_click"/);
   const quest = readFileSync("real-code-quest/index.html", "utf8");
   const pocket = readFileSync("pocket-games/index.html", "utf8");
+  assert.match(quest, /data-measure-event="level1_pdf_click"/);
+  assert.equal(quest.includes('data-measure-event="notify_click"'), false);
+  assert.match(quest, /https:\/\/www\.amazon\.com\/dp\/B0HT7JZTCH/);
+  assert.match(quest, /https:\/\/payhip\.com\/b\/yoQFe/);
   assert.match(quest, /href="\/real-code-quest\/real-code-quest-level-1\.pdf"/);
   assert.match(quest, /data-measure-event="real_code_quest_level1_pdf_click"/);
   assert.match(pocket, /href="\/pocket-games\/pocket-games-level-1\.pdf"/);

@@ -97,7 +97,6 @@ test("coming soon books are listed and link the Star Catcher practice file", () 
   const sitemap = read("sitemap.xml");
   const llms = read("llms.txt");
   for (const html of [quest, pocket]) {
-    assert.match(html, /Coming soon/);
     assert.match(html, /href="\/level-1\/"/);
     assert.match(html, /href="\/level-1\/level-1-spark\.pdf"/);
     assert.match(html, /data-measure-event="level1_pdf_click"/);
@@ -110,15 +109,25 @@ test("coming soon books are listed and link the Star Catcher practice file", () 
     assert.equal(html.includes("grandson"), false);
     assert.equal(html.includes("level-up-promo"), false);
   }
+  assert.match(quest, /Available now/);
   assert.match(quest, /\$19/);
-  assert.match(quest, /\$34\.99/);
+  assert.match(quest, /\$35\.99/);
+  assert.match(quest, /https:\/\/www\.amazon\.com\/dp\/B0HT7JZTCH/);
+  assert.match(quest, /https:\/\/payhip\.com\/b\/yoQFe/);
+  assert.match(quest, /https:\/\/schema\.org\/InStock/);
+  assert.match(quest, /rel="noopener"/);
   assert.match(quest, /Godot 4/);
   assert.match(quest, /GDScript/);
   assert.match(quest, /Chromebook/);
   assert.match(quest, /JavaScript/);
   assert.match(quest, /Python/);
   assert.match(quest, /Star Catcher/);
-  assert.match(quest, /not for sale yet/i);
+  assert.match(quest, /266 pages/);
+  assert.equal(quest.includes("Coming soon"), false);
+  assert.equal(quest.includes("not for sale yet"), false);
+  assert.equal(quest.includes("Planned"), false);
+  assert.equal(quest.includes("PreOrder"), false);
+  assert.equal(quest.includes('data-measure-event="notify_click"'), false);
   assert.match(pocket, /GB Studio/);
   assert.match(pocket, /Price coming soon/);
   assert.match(pocket, /Windows, Mac, or Linux/);
@@ -136,6 +145,26 @@ test("coming soon books are listed and link the Star Catcher practice file", () 
   assert.equal(llms.includes("That file is not on this site yet"), false);
   assert.equal(read("terms/index.html").includes("Level Up 2 and Level Up 3 are coming soon, and they do not have prices yet."), false);
   assert.equal(read("refunds/index.html").includes("Level Up 2 and Level Up 3 do not have prices yet."), false);
+  const terms = read("terms/index.html");
+  const refunds = read("refunds/index.html");
+  assert.match(terms, /Last updated: December 5, 2026/);
+  assert.match(terms, /https:\/\/www\.amazon\.com\/dp\/B0HT7JZTCH/);
+  assert.match(terms, /https:\/\/payhip\.com\/b\/yoQFe/);
+  assert.match(terms, /\$35\.99/);
+  assert.match(refunds, /Last updated: December 5, 2026/);
+  assert.match(refunds, /https:\/\/www\.amazon\.com\/dp\/B0HT7JZTCH/);
+  assert.match(refunds, /https:\/\/payhip\.com\/b\/yoQFe/);
+  assert.match(refunds, /\$35\.99/);
+  const step2 = home.split("Step 2")[1].split("Step 3")[0];
+  assert.match(step2, /Available now/);
+  assert.match(step2, /\$35\.99/);
+  assert.match(step2, /B0HT7JZTCH/);
+  assert.match(step2, /yoQFe/);
+  assert.equal(/not for sale/i.test(step2), false);
+  assert.equal(/[Pp]lanned/.test(step2), false);
+  assert.match(llms, /B0HT7JZTCH/);
+  assert.match(llms, /yoQFe/);
+  assert.equal(llms.includes("Planned paperback $34.99"), false);
 });
 
 test("Books is the nav label and the book page lists all three manuals", () => {
@@ -175,10 +204,18 @@ test("Books is the nav label and the book page lists all three manuals", () => {
   assert.match(listing, /href="\/real-code-quest\/"/);
   assert.match(listing, /Level Up 2: Real Code Quest/);
   assert.match(listing, /\$19/);
-  assert.match(listing, /not for sale yet/i);
+  assert.match(listing, /\$35\.99/);
+  assert.match(listing, /Paperback and PDF/);
+  const questCard = listing.split('<article class="card epic">')[1].split("</article>")[0];
+  assert.match(questCard, /Available now/);
+  assert.match(questCard, /Level Up 2: Real Code Quest/);
+  assert.equal(/not for sale/i.test(questCard), false);
+  assert.equal(/[Cc]oming soon/.test(questCard), false);
+  assert.equal(/[Pp]lanned/.test(questCard), false);
   assert.match(listing, /href="\/pocket-games\/"/);
   assert.match(listing, /Level Up Makers: Pocket Games/);
   assert.match(listing, /Price coming soon/);
+  assert.match(listing, /not for sale yet/i);
   assert.equal(listing.includes("Loot Drop"), false);
   assert.equal(listing.includes("grandmother"), false);
 });
@@ -190,6 +227,10 @@ test("home page lists every free download and keeps the click counters", () => {
   assert.match(section, /href="\/level-1\/"/);
   assert.match(section, /href="\/level-1\/level-1-spark\.pdf" download="Level-Up-Level-1-Spark\.pdf" data-measure-event="level1_pdf_click"/);
   assert.match(section, /Coming soon/);
+  assert.match(section, /Level Up 2: Real Code Quest<\/a> is available now/);
+  assert.match(section, /\$35\.99/);
+  assert.match(section, /\$19/);
+  assert.equal(section.includes("not for sale yet"), false);
   assert.match(section, /href="\/real-code-quest\/"/);
   assert.match(section, /href="\/real-code-quest\/real-code-quest-level-1\.pdf" download="Real-Code-Quest-Level-1\.pdf" data-measure-event="real_code_quest_level1_pdf_click"/);
   assert.match(section, /href="\/pocket-games\/"/);
