@@ -411,7 +411,10 @@ function webpSize(buf) {
 test("grok build lesson figures print on white paper without stretching dark shots", () => {
   const css = read("assets/style.css");
   assert.match(css, /\.shot--dark img\{width:auto;max-width:min\(420px,100%\)\}/);
-  assert.match(css, /body\.jr \.shot--dark img\{width:auto!important;max-width:3in!important\}/);
+  assert.equal(css.includes("max-width:3in"), false);
+  const screenDark = css.match(/\.shot--dark img\{width:auto;[^}]*\}/);
+  assert.ok(screenDark);
+  assert.equal(screenDark[0].includes("invert"), false);
   assert.match(css, /body\.jr \.shot,body\.jr \.shot-wide,body\.jr \.shot a\{overflow:visible!important;background:#fff!important\}/);
   const shotPrint = css.match(/@media print\{[\s\S]*?body\.jr \.shot img,body\.jr \.shot-wide img\{[^}]*\}/);
   assert.ok(shotPrint, "print rule for lesson figures");
@@ -421,8 +424,12 @@ test("grok build lesson figures print on white paper without stretching dark sho
   assert.match(shotPrint[0], /border-color:#fff!important/);
   assert.match(shotPrint[0], /max-width:100%!important/);
   assert.equal(/(^|[^-\w])width:100%!important/.test(shotPrint[0]), false);
-  assert.equal(/(^|[^-\w])width:100%!important/.test(css), false);
-  assert.equal(css.includes("filter:invert") || css.includes("filter: invert"), false);
+  assert.match(css, /body\.jr \.shot--dark a\{[^}]*width:100%!important/);
+  assert.match(css, /body\.jr \.shot-wide\.shot--dark a\{width:6\.5in!important\}/);
+  assert.match(css, /body\.jr \.shot--dark a\{[^}]*border:1px solid #d6d3d1!important/);
+  assert.match(css, /body\.jr \.shot--dark img\{[^}]*filter:invert\(1\) hue-rotate\(180deg\)!important/);
+  assert.match(css, /body\.jr code\{[^}]*background:#fff!important/);
+  assert.match(css, /body\.jr code\{[^}]*border:1px solid #d6d3d1!important/);
 
   const setup = read("grok-build/setup/index.html");
   const dark = [
@@ -450,6 +457,7 @@ test("grok build lesson figures print on white paper without stretching dark sho
     ["grok-build/setup/index.html", "grok-build/images/lesson00/09-web-all-set-annotated.webp", 616, 701, "The You’re all set screen, with Return to Cursor marked."],
     ["grok-build/lesson-2/index.html", "grok-build/images/lesson02-print/10-game-running-annotated.webp", 1680, 1069, "Picnic Catch running in a web browser, with the score, tries, and the hint text overlapping the blanket marked."],
     ["grok-build/lesson-2/index.html", "grok-build/images/lesson02-print/10-game-over-annotated.webp", 1680, 1069, "The Game Over card, with “You caught 1 apple.” and the red Play again button marked."],
+    ["grok-build/setup/index.html", "grok-build/images/lesson00-print/01-download-page-banner-annotated.webp", 521, 91, "The “Cursor is now Grok Build” banner at the top of cursor.com/download, marked in red."],
   ];
   for (const [page, src, width, height, alt] of crops) {
     const html = read(page);

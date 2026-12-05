@@ -275,6 +275,11 @@
     body.jr h2{font-size:15pt;color:#115e59!important;break-after:avoid}
     body.jr h3{font-size:12.5pt;color:#1c1917!important;break-after:avoid}
     body.jr p,body.jr li,body.jr .prose p,body.jr .prose li,body.jr strong,body.jr b,body.jr .prose strong,body.jr .note strong,body.jr code{color:#1c1917!important}
+    body.jr code{
+      background:#fff!important;
+      color:#1c1917!important;
+      border:1px solid #d6d3d1!important;
+    }
     body.jr .page-hero .tagline,body.jr .page-hero .sub,body.jr .page-hero .fine,body.jr .page-hero h1{margin-left:0!important;margin-right:0!important;max-width:none!important;text-align:left!important}
     body.jr a{color:#9a6700!important;text-decoration:underline}
     body.jr a[href^="http"]::after{content:" (" attr(href) ")";font-weight:400;font-size:.85em;color:#444!important}
@@ -373,8 +378,25 @@ body.jr.blog .nav ul a[href="/blog/"]{color:var(--jr)}
     border-radius:0!important;
     border-color:#fff!important;
   }
-  /* About 3 inches. Do not stretch dark shots to the page width. */
-  body.jr .shot--dark img{width:auto!important;max-width:3in!important}
+  /* Invert only while printing. The border sits on the link so the filter does not turn it dark. */
+  body.jr .shot--dark a{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    border:1px solid #d6d3d1!important;
+    background:#fff!important;
+    line-height:0;
+  }
+  body.jr .shot-wide.shot--dark a{width:6.5in!important}
+  body.jr .shot--dark img{
+    width:100%!important;
+    max-width:100%!important;
+    height:auto!important;
+    background:transparent!important;
+    border:0!important;
+    border-radius:0!important;
+    filter:invert(1) hue-rotate(180deg)!important;
+  }
   body.jr .shot figcaption{color:#44403c!important}
   body.jr figure.shot{break-inside:avoid;background:#fff!important}
 }
