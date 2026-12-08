@@ -206,15 +206,21 @@
   </url>
   <url>
     <loc>https://levelupmakers.com/llms.txt</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://levelupmakers.com/blog/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://levelupmakers.com/blog/after-blocks-ready-for-real-code/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://levelupmakers.com/blog/building-games-together/</loc>
