@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Help a Child Debug a Game Without Taking Over the Keyboard | Level Up Makers</title>
+<meta name="description" content="Help a child ages 9–12 fix a MakeCode Arcade bug without taking over the keyboard: reproduce it, ask questions, change one thing, and celebrate the fix.">
+<meta name="theme-color" content="#0b0b12">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://levelupmakers.com/blog/how-to-help-a-child-debug-a-game-without-taking-over-the-keyboard/">
+<meta property="og:title" content="How to Help a Child Debug a Game Without Taking Over the Keyboard | Level Up Makers">
+<meta property="og:description" content="Help a child ages 9–12 fix a MakeCode Arcade bug without taking over the keyboard: reproduce it, ask questions, change one thing, and celebrate the fix.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levelupmakers.com/blog/how-to-help-a-child-debug-a-game-without-taking-over-the-keyboard/">
+<meta property="og:site_name" content="Level Up Makers">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://levelupmakers.com/blog/images/no-coding-experience.png">
+<meta property="og:image:alt" content="Beginner friendly: no coding experience needed. A MakeCode Arcade screenshot shows where a block snaps in, with a note to click the gray box.">
+<meta name="twitter:image" content="https://levelupmakers.com/blog/images/no-coding-experience.png">
+<meta name="twitter:image:alt" content="Beginner friendly: no coding experience needed. A MakeCode Arcade screenshot shows where a block snaps in, with a note to click the gray box.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@levelupmakers">
+<meta name="twitter:title" content="How to Help a Child Debug a Game Without Taking Over the Keyboard | Level Up Makers">
+<meta name="twitter:description" content="Help a child ages 9–12 fix a MakeCode Arcade bug without taking over the keyboard: reproduce it, ask questions, change one thing, and celebrate the fix.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Help a Child Debug a Game Without Taking Over the Keyboard",
+  "description": "Help a child ages 9–12 fix a MakeCode Arcade bug without taking over the keyboard: reproduce it, ask questions, change one thing, and celebrate the fix.",
+  "image": "https://levelupmakers.com/blog/images/no-coding-experience.png",
+  "url": "https://levelupmakers.com/blog/how-to-help-a-child-debug-a-game-without-taking-over-the-keyboard/",
+  "mainEntityOfPage": "https://levelupmakers.com/blog/how-to-help-a-child-debug-a-game-without-taking-over-the-keyboard/",
+  "inLanguage": "en-US",
+  "author": {
+    "@type": "Organization",
+    "name": "Level Up Makers",
+    "url": "https://levelupmakers.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Level Up Makers",
+    "url": "https://levelupmakers.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://levelupmakers.com/assets/logo.png"
+    }
+  },
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15"
+}
+</script>
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="jr blog blog-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Level Up Makers home"><img src="/assets/puppy.svg" width="32" height="32" alt="Level Up Makers puppy logo">Level Up Makers</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/#path">Learning path</a></li>
+        <li><a href="/level-1/">Level 1</a></li>
+        <li><a href="/book/">Books</a></li>
+        <li><a href="/real-code-quest/">Real Code Quest</a></li>
+        <li><a href="/pocket-games/">Pocket Games</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
+        <li><a href="/blog/">Blog</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">How to Help a Child Debug a Game Without Taking Over the Keyboard</span></nav>
+      <h1><span class="grad">How to Help a Child Debug a Game Without Taking Over the Keyboard</span></h1>
+    </div>
+  </section>
+  <section class="tight">
+    <article class="wrap prose">
+      <figure class="post-cover">
+        <img src="/blog/images/no-coding-experience.png" width="1000" height="1500" alt="Beginner friendly: no coding experience needed. A MakeCode Arcade screenshot shows where a block snaps in, with a note to click the gray box.">
+      </figure>
+      <p>The game stops doing what they meant. The score stays at zero, the hero will not move, or a coin never shows up. You can see the problem, and your hand wants the keyboard. Leave it with them. A bug is a difference between the game they described and the game on the screen. Finding that difference is the lesson.</p>
+      <p>This is for parents, homeschoolers, and teachers of students about ages 9–12. You do not need to know the fix before you sit down. You need to see the screen, and the game needs to be small enough to check one piece at a time.</p>
+      <p>The editor is <a href="https://arcade.makecode.com/" rel="noopener">MakeCode Arcade</a>, Microsoft's free game editor. It runs in the browser at <a href="https://arcade.makecode.com/" rel="noopener">arcade.makecode.com</a>. There is nothing to install, and a child does not need an account to start. <a href="https://levelupmakers.com/blog/what-is-makecode-arcade/">What Is MakeCode Arcade?</a> is a short tour if the screen is new. If you do not code yourself, <a href="https://levelupmakers.com/blog/how-to-teach-coding-when-you-dont-know-how/">How to Teach Coding When You Don't Know How to Code</a> is the sitting to use while the game is still being built. This page is for the minute it breaks.</p>
+      <h2>The child keeps the keyboard</h2>
+      <p>Sit where you can read the blocks. They click, they press play, and they undo. Your hands stay off the keyboard and the mouse, including the minute you think you see the problem.</p>
+      <p>You can say what you notice. They do the edit. After they press play, they can tell you what the block did.</p>
+      <p>A class uses the same rule. When a hand goes up, walk over and ask the question you would ask at the table. You can help before you know the answer. Each student, or each pair, keeps their own keyboard.</p>
+      <h2>Reproduce the bug</h2>
+      <p>Before anyone edits a block, make the problem happen again. Ask them to play the broken part while you watch. Then ask them to do that same thing a second time.</p>
+      <p>Say what you both saw, in one sentence. "When the hero touches the coin, the score stays at zero." If the second try does something different, say that too. "The hero moves when I press the right arrow, and nothing happens when I press the left arrow."</p>
+      <p>If you cannot make it happen again, leave the blocks alone. Play a little longer and watch for the moment it breaks. A bug you can show is a bug you can check. Write the sentence on a scrap of paper if the room is noisy. That sentence is the target. The other ideas can wait.</p>
+      <h2>Ask, then wait</h2>
+      <p>The questions are short. Ask one, and leave room for the answer.</p>
+      <ul>
+        <li><strong>What did you want to happen?</strong> Their words, in one sentence.</li>
+        <li><strong>What happened instead?</strong> This should match the sentence you already wrote down.</li>
+        <li><strong>Which block runs when you do that?</strong> They point. You wait.</li>
+        <li><strong>What did you change last?</strong> The last edit is a good place to look, and it may be a coincidence. They still check.</li>
+      </ul>
+      <p>Point at the screen only to show where you are looking. "The stack under the coin touch. Read me the first block." Then wait. If they are not sure, they look through the project. You do not click through it for them.</p>
+      <p>A useful answer sounds like their game. "I wanted the score to go up. The change-score block is under on start, so it runs once, when the game begins." That tells you where to look. "The computer does it" means go back to the sentence on the paper and find the block that should run at that moment.</p>
+      <p>You can be stuck too. Say so. Then read the block out loud. The label is the clue. In MakeCode Arcade, a block inside "on start" runs once when the game begins. A block inside a button, or inside an overlap, runs when that thing happens. A block inside "forever" keeps running after "on start" has finished. If the score is supposed to change when two sprites touch, the change-score block belongs with that overlap.</p>
+      <p>Two mismatches show up often in a first game. The change-score block sits in "on start," so the score changes before anyone plays. Or the overlap is watching the wrong sprite kind: the coin is Food, and the block is waiting for a Projectile. They can check both by reading the labels. If the score goes up and then snaps back to zero, look for a set-score block inside "forever." That block keeps putting the score back.</p>
+      <h2>One change at a time</h2>
+      <p>They change one thing. One number, one block moved into a different stack, or one sprite kind. Then they press play and say what changed.</p>
+      <p>If the game matches the sentence on the paper, stop. If it got worse, or if nothing changed, undo that edit and try a different one. One change at a time is how you both see what the block did. Three changes before the next play means you no longer know which one mattered.</p>
+      <p>If the hunt is going to take a while, download the project first. The project saves in that browser, and clearing browser data can erase a project that was never downloaded. The download is their copy. They can get back to the game they had at the start of the sitting.</p>
+      <p>Keep the sitting to about 25–40 minutes, the same length as a building sitting. Stop while they still want another turn. An unfixed bug can wait until next time if they can still say the one sentence.</p>
+      <p>An AI chat can help when you are both out of ideas. You type, on your own account, and your child sits with you. Tell the chat the one-sentence bug and what you already tried. They still choose what stays in the game, and they still press play to see if it worked. <a href="https://levelupmakers.com/blog/help-your-child-make-a-game-this-weekend/">How to Help Your Child Make a Game This Weekend</a> has the rest of those rules.</p>
+      <h2>Celebrate the fix</h2>
+      <p>When the game matches the sentence, play it. Let them be the one who shows you. Then ask them to say the fix with their hands off the mouse. "The score block was in on start. I moved it under the coin touch, and now the score goes up by one."</p>
+      <p>Hearing that sentence is the celebration. You can add a plain one of your own: "You found it." Then play the game once more, as a player, and name one thing you liked.</p>
+      <p>Leave the next bug for later. Let the working game sit there. If they want to hunt another one, they can say so. If they want to play, play.</p>
+      <p>A teacher can do this in a minute at the side of the room. The student shows the working part, says what they changed, and goes back to the game.</p>
+      <h2>Try it on a coin and a score</h2>
+      <p>If the game in front of you is already broken, use that one. If it is working, you can make a small bug on purpose so the steps have something to find.</p>
+      <p>In a collect game, the hero touches a coin and the score goes up by one. The change-score block lives under the overlap, the block that runs when those two sprites touch. Ask them to drag that one block up into "on start" and press play. The score changes when the game begins, before anyone touches a coin. They can see which block ran, because they moved it.</p>
+      <p>Then they put it back with the same steps. They say the bug in one sentence. They point at the block that should run on the touch. They drag that one block back under the overlap. They press play. The score waits for the coin. They tell you what they moved, and you play the game.</p>
+      <p>That collect game is the one in <a href="https://levelupmakers.com/level-1/">Level 1</a>. Five small games in the same spirit are in <a href="https://levelupmakers.com/blog/coding-games-for-kids-9-12/">Coding Games for Kids 9–12</a>: collect, dodge, a maze, a simple platformer, and a pong-style game. A ten-week order is the <a href="https://levelupmakers.com/blog/homeschool-coding-curriculum-makecode-arcade/">homeschool plan</a>.</p>
+      <h2>If you want the steps written out</h2>
+      <p>You can use the steps above on a game they already started. If they still need that first game, <a href="https://levelupmakers.com/level-1/">download the free Level 1 sample</a>. It is free to read and print. The hero moves, grabs an item, scores points, and races a clock. The rest of <em><a href="https://levelupmakers.com/book/">Level Up: Make Your First Game with AI</a></em> is on the book page. The <a href="https://payhip.com/b/6KDfn" rel="noopener">PDF is $15 and available now</a> for immediate download. The <a href="https://www.amazon.com/dp/B0HQDMJ24G" rel="noopener">paperback is on Amazon</a>.</p>
+      <p>When they are ready to read that game as text, <a href="https://levelupmakers.com/real-code-quest/">Level Up 2: Real Code Quest</a> starts with a free lesson, Peek Behind the Blocks. <a href="https://levelupmakers.com/real-code-quest/real-code-quest-level-1.pdf">Download Real Code Quest Level 1</a>. That file is the first lesson only, not the full book. The <a href="https://www.amazon.com/dp/B0HT7JZTCH" rel="noopener">paperback is $35.99 on Amazon</a>. The <a href="https://payhip.com/b/yoQFe" rel="noopener">PDF is $19 for immediate download</a>.</p>
+      <p><em>Microsoft and MakeCode are trademarks of the Microsoft group of companies. Level Up Makers is not sponsored or endorsed by Microsoft.</em></p>
+      <p>© 2026 Level Up Makers. All rights reserved.</p>
+    </article>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/"><img src="/assets/puppy.svg" width="26" height="26" alt="Level Up Makers puppy logo" style="width:26px;height:26px">Level Up Makers</a>
+      <p>Level 1 is free to read and print. <em>Level Up: Make Your First Game with AI</em>. The <a href="https://www.amazon.com/dp/B0HQDMJ24G" rel="noopener">paperback is $34.99 on Amazon</a>. The <a href="https://payhip.com/b/6KDfn" rel="noopener">PDF is $15 for immediate download</a>. <a href="/real-code-quest/"><em>Level Up 2: Real Code Quest</em></a>. The <a href="https://www.amazon.com/dp/B0HT7JZTCH" rel="noopener">paperback is $35.99 on Amazon</a>. The <a href="https://payhip.com/b/yoQFe" rel="noopener">PDF is $19 for immediate download</a>. Contact: <a href="/contact/">hello@levelupmakers.com</a></p>
+      <p>© <span id="yr">2026</span> Level Up Makers. All rights reserved.</p>
+    </div>
+    <nav aria-label="Site" class="site-links">
+      <ul>
+        <li><a href="/level-1/">Level 1</a></li>
+        <li><a href="/book/">Books</a></li>
+        <li><a href="/real-code-quest/">Real Code Quest</a></li>
+        <li><a href="/pocket-games/">Pocket Games</a></li>
+        <li><a href="/printables/">Printables</a></li>
+        <li><a href="/star-catcher/">Star Catcher</a></li>
+        <li><a href="/#path">Learning path</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/refunds/">Refund policy</a></li>
+        <li><a href="/review/">Review copy</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/funding/">ESA or charter funds</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Social">
+      <ul>
+        <li><a href="https://x.com/levelupmakers" rel="noopener">X @levelupmakers</a></li>
+        <li><a href="https://www.facebook.com/levelupmakers/" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.youtube.com/@levelupmakers" rel="noopener">YouTube</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script type="module" src="/assets/measure.js"></script>
+</body>
+</html>
