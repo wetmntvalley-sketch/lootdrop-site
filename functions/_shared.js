@@ -9,6 +9,7 @@ export const PUBLIC_EVENTS = new Set([
   "level1_pdf_click",
   "real_code_quest_level1_pdf_click",
   "pocket_games_level1_pdf_click",
+  "my_story_in_3d_pdf_click",
   "notify_click",
 ]);
 export const SOURCES = new Set([
