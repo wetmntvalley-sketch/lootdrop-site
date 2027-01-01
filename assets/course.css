@@ -1,0 +1,105 @@
+/* Level Up Makers online course pages. Light theme on purpose, so lesson
+   pages are easy to read next to the MakeCode editor. Loaded after style.css
+   and scoped to body.course, so the rest of the site is unchanged. */
+body.course{
+  --bg:#fbfaf6; --bg2:#ffffff; --card:#ffffff; --line:#e3ddd0;
+  --text:#1f2430; --muted:#555b6b;
+  --c-teal:#0f766e; --c-teal-soft:#eef8f5; --c-gold:#8a5a00; --c-gold-soft:#fff8e6;
+  --c-orange:#c2410c;
+  background:var(--bg);color:var(--text);
+  color-scheme:light;
+}
+body.course a{color:#9a4a00}
+body.course a:hover{color:#6b3300}
+body.course header.nav{background:rgba(255,255,255,.92);border-bottom:1px solid var(--line)}
+body.course .nav ul a{color:#3f4555}
+body.course .nav ul a:hover,body.course .nav ul a[aria-current="page"]{color:var(--c-teal)}
+body.course .brand{color:var(--text)}
+body.course .page-hero{padding:56px 0 36px}
+body.course .page-hero::before{background:radial-gradient(closest-side,rgba(15,118,110,.12),transparent 70%),radial-gradient(closest-side at 72% 58%,rgba(255,170,60,.16),transparent 70%)}
+body.course h1 .grad{background:none;-webkit-text-fill-color:currentColor;color:#134e4a}
+body.course .eyebrow{color:var(--c-teal);border-color:rgba(15,118,110,.4);background:#fff}
+body.course .page-hero .tagline{color:#2b3140}
+body.course .page-hero .sub,body.course .page-hero .fine,body.course .crumbs,body.course .crumbs a{color:var(--muted)}
+body.course .prose p,body.course .prose li{color:#2b3140}
+body.course .prose strong{color:var(--text)}
+body.course .prose h2{color:#134e4a}
+body.course .prose h3{color:var(--text)}
+body.course .muted{color:var(--muted)}
+body.course .btn-ghost{color:var(--text);border-color:#cfc7b6;background:#fff}
+body.course .btn-ghost:hover{border-color:var(--c-teal);color:var(--text)}
+body.course .btn:disabled{color:#4b5160;border:1px dashed #b9b1a0;background:#f1eee6;opacity:1}
+body.course .quest{border:1px solid rgba(15,118,110,.35);background:var(--c-teal-soft)}
+body.course .note,body.course .parent-note{border:1px solid #e2c98a;background:var(--c-gold-soft);color:#3b3320}
+body.course .note strong,body.course .parent-note strong{color:#2a2416}
+body.course .parent-note h2,body.course .parent-note h3{color:var(--c-gold)}
+body.course .prose th,body.course .prose td{border-color:var(--line);color:#2b3140;background:#fff}
+body.course .prose th{background:#f3f0e8;color:var(--text)}
+body.course code{background:#f3f0e8;color:#1f2430;border:1px solid #e3ddd0;border-radius:4px;padding:1px 5px}
+body.course footer{border-top:1px solid var(--line);color:var(--muted);background:#fff}
+body.course footer a{color:#4b5160}
+body.course footer a:hover{color:var(--text)}
+body.course .skip{background:#ffd166;color:#000}
+
+/* Draft banner */
+body.course .draft-banner{background:#fff4d6;border-bottom:1px solid #e2c98a;color:#4a3a10;font-size:.95rem}
+body.course .draft-banner .wrap{padding-top:10px;padding-bottom:10px}
+body.course .draft-banner p{margin:0}
+
+/* Placeholder marker, easy to spot in review */
+body.course .ph{background:#ffe3e3;border:1px dashed #c2410c;border-radius:4px;padding:0 5px;color:#7f1d1d;font-weight:700}
+
+/* Landing page cards */
+body.course .course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 8px}
+body.course .course-grid.two{grid-template-columns:repeat(2,1fr)}
+body.course .course-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--c-teal);border-radius:var(--radius);padding:18px 18px 10px}
+body.course .course-card h3{margin:0 0 6px;font-size:1.1rem}
+body.course .course-card p{margin:6px 0 10px}
+body.course .course-card .num{display:inline-block;font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c-teal);margin:0 0 6px}
+@media (max-width:860px){body.course .course-grid,body.course .course-grid.two{grid-template-columns:1fr}}
+
+/* Pricing */
+body.course .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+body.course .plan{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px}
+body.course .plan h3{margin:0 0 4px;font-size:1.1rem}
+body.course .plan .amount{font-size:1.9rem;font-weight:800;color:#134e4a;margin:4px 0 0;line-height:1.1}
+body.course .plan .per{color:var(--muted);font-size:.92rem;margin:2px 0 10px}
+body.course .plan ul{padding-left:18px;margin:0 0 14px}
+body.course .plan li{margin:4px 0;font-size:.95rem}
+body.course .plan .btn{margin-top:auto;width:100%;min-height:44px;padding:10px 12px}
+@media (max-width:980px){body.course .plans{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){body.course .plans{grid-template-columns:1fr}}
+
+/* FAQ */
+body.course .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin:10px 0}
+body.course .faq summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;color:var(--text)}
+body.course .faq details p{margin-top:0}
+
+/* Split-view lesson */
+body.course.lesson main{padding:0}
+body.course .lesson-head{padding:18px 20px 12px;border-bottom:1px solid var(--line);background:#fff}
+body.course .lesson-head .wrap-wide{max-width:1600px;margin:0 auto}
+body.course .lesson-head h1{font-size:clamp(1.4rem,2.6vw,1.9rem);margin:6px 0 4px;color:#134e4a}
+body.course .lesson-head p{margin:4px 0;color:#3f4555}
+body.course .split{display:grid;grid-template-columns:minmax(320px,38%) 1fr;gap:0;max-width:1600px;margin:0 auto;min-height:calc(100vh - 150px)}
+body.course .steps-pane{background:#fff;border-right:1px solid var(--line);padding:16px 20px 28px;overflow:auto}
+body.course .editor-pane{display:flex;flex-direction:column;background:#f3f0e8;min-width:0}
+body.course .editor-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fff}
+body.course .editor-bar .status{font-size:.9rem;color:var(--muted);margin-right:auto}
+body.course .editor-bar .btn{padding:9px 14px;min-height:40px;font-size:.95rem}
+body.course .editor-frame{position:relative;flex:1;min-height:640px}
+body.course .editor-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+body.course .editor-note{margin:0;padding:10px 14px;font-size:.9rem;color:#3b3320;background:var(--c-gold-soft);border-top:1px solid #e2c98a}
+body.course .step{border:1px solid var(--line);border-radius:12px;padding:12px 14px 6px;margin:0 0 14px;background:#fff}
+body.course .step h2{font-size:1.15rem;margin:0 0 6px;color:#134e4a}
+body.course .step ol{padding-left:22px;margin:6px 0 10px}
+body.course .step li{margin:7px 0;color:#2b3140}
+body.course .expect{border-left:3px solid var(--c-teal);background:var(--c-teal-soft);padding:8px 12px;margin:8px 0 10px;border-radius:0 8px 8px 0;font-size:.95rem}
+body.course .expect strong{color:#134e4a}
+body.course .tip{border-left:3px solid #d6a93a;background:var(--c-gold-soft);padding:8px 12px;margin:8px 0 10px;border-radius:0 8px 8px 0;font-size:.95rem}
+body.course .steps-pane .grownup{margin-top:6px}
+@media (max-width:960px){
+  body.course .split{grid-template-columns:1fr;min-height:0}
+  body.course .steps-pane{border-right:0;border-bottom:1px solid var(--line)}
+  body.course .editor-frame{min-height:75vh}
+}
