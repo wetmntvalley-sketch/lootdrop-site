@@ -34,12 +34,12 @@ test("course landing page shows the locked prices with coming-soon buttons only"
   assert.match(html, /href="\/course\/data-retention\/"/);
 });
 
-test("course privacy notice names the operator and keeps the phone as a placeholder", () => {
+test("course privacy notice names the operator and lists the support phone number", () => {
   const html = read("course/privacy/index.html");
   assert.match(html, /Tomeware LLC, doing business as Level Up Makers/);
   assert.match(html, /125 W Main #293, Midway, UT 84049-8001/);
   assert.match(html, /hello@levelupmakers\.com/);
-  assert.match(html, /\[PHONE – Google Voice number coming\]/);
+  assert.match(html, /<a href="tel:\+14357098189">\(435\) 709-8189<\/a>/);
   assert.match(html, /href="\/course\/data-retention\/"/);
   assert.equal(html.includes("QUESTION"), false);
   assert.equal(/certif/i.test(html), false);
